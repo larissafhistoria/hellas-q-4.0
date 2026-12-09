@@ -1,0 +1,22 @@
+  <section class="cartao">
+    <h2>Comparação entre autores</h2>
+    <p class="dica">Cada célula mostra a <b>frequência por 10 mil palavras</b> e, abaixo, o número de ocorrências. A cor é proporcional ao maior valor <b>da própria linha</b>. Clique no título de uma coluna para ordenar.</p>
+    <div class="rolagem"><table class="ordenavel mapa">
+      <thead><tr><th>Palavra buscada</th>
+        {% for a in dados.autores %}<th>{{ a.nome }}{% if a.pequena %} <span title="Amostra pequena">⚠</span>{% endif %}<br><span class="sub">{{ a.total }} palavras</span></th>{% endfor %}
+      </tr></thead>
+      <tbody>
+        {% for t in dados.termos %}<tr><td class="grego g">{{ t.rotulo }}</td>
+          {% for a in dados.autores %}{% set c = dados.celulas[t.rotulo][a.nome] %}
+          <td class="cel{{ ' peq' if a.pequena }}" data-v="{{ c.freq }}" style="{{ c.estilo }}"><b>{{ c.freq }}</b><br><span class="sub">{{ c.n }} ocorr.</span></td>{% endfor %}
+        </tr>{% endfor %}
+        {% if dados.termos|length > 1 %}<tr class="fixa total"><td>Todas as palavras<br><span class="sub">sem repetição</span></td>
+          {% for a in dados.autores %}{% set c = dados.geral[a.nome] %}<td class="cel{{ ' peq' if a.pequena }}" data-v="{{ c.freq }}"><b>{{ c.freq }}</b><br><span class="sub">{{ c.n }} ocorr.</span></td>{% endfor %}
+        </tr>{% endif %}
+      </tbody>
+    </table></div>
+    {% if dados.autores|selectattr('pequena')|list %}
+    <p class="aviso">⚠ Amostra pequena (menos de {{ amostra_minima }} palavras no corpus): {{ dados.autores|selectattr('pequena')|map(attribute='nome')|join(', ') }}. A frequência por 10 mil palavras desses autores não é comparável com a dos demais, por isso ficam sem cor.</p>
+    {% endif %}
+    <p class="dica">Se duas palavras buscadas são da mesma família (por exemplo, ἔρως e ἔρος), cada uma mostra o mesmo total; a linha "Todas as palavras" conta cada ocorrência uma só vez.</p>
+  </section>

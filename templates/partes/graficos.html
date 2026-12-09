@@ -1,0 +1,11 @@
+  <section class="cartao" id="graficos">
+    <h2>Gráficos</h2>
+    <div class="opcoes">
+      <label>Tipo <select id="g-tipo"><option value="barras">Barras agrupadas</option><option value="empilhado">Barras empilhadas</option><option value="horizontal">Barras horizontais</option></select></label>
+      <label>Valor <select id="g-metrica"><option value="n">Número de ocorrências</option><option value="freq">Frequência por 10 mil palavras</option></select></label>
+      <label>Agrupar por <select id="g-agrupar"><option value="termo">Palavra (autores em cores)</option><option value="autor">Autor (palavras em cores)</option></select></label>
+      <button type="button" class="mini" id="baixar-png">Baixar gráfico (PNG)</button>
+    </div>
+    <div class="grafico"><canvas id="grafico" role="img" aria-label="Gráfico de comparação entre autores"></canvas></div>
+    <p class="dica">⚠ marca autores com amostra pequena. As ocorrências brutas não consideram o tamanho de cada corpus: para <b>comparar autores</b>, prefira a frequência (o balão do gráfico mostra os dois valores).</p>
+  </section>

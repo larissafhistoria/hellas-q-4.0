@@ -1,0 +1,15 @@
+  <section class="cartao" id="concordancias">
+    <h2>Concordâncias</h2>
+    {% for a in dados.autores %}{% set conc = dados.concordancias[a.nome] %}
+    <details>
+      <summary>{{ a.nome }}: {{ conc.total }} ocorrência(s)</summary>
+      {% if conc.linhas %}
+      <div class="rolagem"><table class="ordenavel">
+        <thead><tr><th>Palavra buscada</th><th>Obra / passagem</th><th class="dir">Contexto à esquerda</th><th>Palavra</th><th>Contexto à direita</th></tr></thead>
+        <tbody>{% for c in conc.linhas %}<tr><td class="grego g">{{ c.termo }}</td><td class="sub">{{ c.obra }}</td><td class="e grego">{{ c.esquerda }}</td><td class="p grego">{{ c.palavra }}</td><td class="grego">{{ c.direita }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% if conc.total > limite %}<p class="dica">Mostrando {{ limite }} de {{ conc.total }}. O arquivo CSV traz todas.</p>{% endif %}
+      {% else %}<p>Nenhuma ocorrência.</p>{% endif %}
+    </details>
+    {% endfor %}
+  </section>

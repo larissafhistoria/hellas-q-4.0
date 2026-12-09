@@ -1,0 +1,17 @@
+  <section class="cartao" id="colocados">
+    <h2>Colocados: palavras que aparecem perto</h2>
+    <p class="dica">Palavras vizinhas (até {{ janela }} de cada lado, o mesmo valor de "palavras de contexto") de qualquer uma das palavras buscadas, ordenadas por associação (G²) com o resto do texto do mesmo autor. Só aparecem palavras que ocorrem perto pelo menos 2 vezes e que são mais frequentes ali do que no resto da obra.</p>
+    <label class="dica"><input type="checkbox" id="funcionais" {{ 'checked' if funcionais }}> incluir palavras gramaticais (artigo, partículas, preposições, pronomes, "ser")</label>
+    {% for a in dados.autores %}{% set c = dados.colocados[a.nome] %}
+    <details {{ 'open' if loop.first }}>
+      <summary>{{ a.nome }}: {{ c.n_nos }} ocorrência(s) das palavras buscadas</summary>
+      {% if c.linhas %}
+      <div class="rolagem"><table class="ordenavel">
+        <thead><tr><th>Palavra vizinha</th><th>Vezes perto</th><th>Vezes no corpus do autor</th><th>G²</th><th>Associação (log₂)</th></tr></thead>
+        <tbody>{% for x in c.linhas %}<tr><td class="grego g">{{ x.forma }}</td><td class="num">{{ x.co }}</td><td class="num">{{ x.no_corpus }}</td><td class="num" data-v="{{ x.g2|round(2) }}">{{ x.g2|round(1) }}</td><td class="num" data-v="{{ x.assoc|round(2) }}">{{ x.assoc|round(2) }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% if a.pequena %}<p class="dica">⚠ Corpus pequeno: as associações são pouco confiáveis.</p>{% endif %}
+      {% else %}<p>Sem colocados suficientes (poucas ocorrências ou corpus pequeno).</p>{% endif %}
+    </details>{% endfor %}
+    <p class="dica">Com poucas ocorrências, muitas vizinhas aparecem só 2 ou 3 vezes: leia como pistas para conferir nas concordâncias, não como resultado final.</p>
+  </section>

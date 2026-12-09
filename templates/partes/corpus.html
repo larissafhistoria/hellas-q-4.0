@@ -1,0 +1,13 @@
+  <section class="cartao" id="corpus">
+    <h2>Sobre o corpus</h2>
+    <p class="dica">Textos que a ferramenta tem carregados, com a fonte de cada um. Registre estas informações na metodologia do trabalho.</p>
+    <div class="rolagem"><table class="ordenavel">
+      <thead><tr><th>Autor</th><th>Obra</th><th>Passagens</th><th>Palavras</th><th>Edição / fonte</th><th>Licença</th></tr></thead>
+      <tbody>{% for c in corpus %}{% for o in c.obras %}<tr>
+        <td>{{ c.autor }}{% if c.pequena %} <span title="Amostra pequena">⚠</span>{% endif %}</td><td>{{ o.obra }}</td>
+        <td class="num" data-v="{{ o.passagens }}">{{ o.passagens }}</td><td class="num" data-v="{{ o.palavras }}">{{ o.palavras }}</td>
+        <td class="sub">{{ c.edicao }}</td><td class="sub">{{ c.licenca }}</td></tr>{% endfor %}{% endfor %}</tbody>
+    </table></div>
+    <p class="dica">Total: {{ corpus|sum(attribute='palavras') }} palavras em {{ corpus|length }} autores. ⚠ = menos de {{ amostra_minima }} palavras (amostra pequena). A contagem de palavras considera só letras gregas (números de verso, colchetes e notas em outras línguas ficam de fora).</p>
+    <div class="linha"><a class="btn sec" href="{{ url_for('baixar_csv', qual='corpus') }}">Corpus (CSV)</a></div>
+  </section>

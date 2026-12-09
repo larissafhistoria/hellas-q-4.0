@@ -1,0 +1,35 @@
+  <form class="cartao" id="busca" method="get" action="{{ url_for('index') }}">
+    <fieldset>
+      <label class="rot" for="q">Palavras em grego</label>
+      <div class="linha">
+        <input id="q" name="q" type="text" value="{{ busca }}" lang="grc" autocomplete="off" spellcheck="false">
+        <button type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</button>
+      </div>
+      <span class="dica">Separe várias palavras por espaço, vírgula ou ponto e vírgula. Colchetes de edição são ignorados: <span class="grego">Κ]υπρογέν[ηα</span> vale <span class="grego">Κυπρογένηα</span>.</span>
+      <div class="atalhos"><span class="dica">Palavras (clique para incluir ou tirar da busca):</span>
+        {% for palavra in atalhos %}<button type="button" class="atalho grego" data-palavra="{{ palavra }}" aria-pressed="false">{{ palavra }}</button>{% endfor %}
+        <button type="button" class="mini" id="palavras-todas">Incluir todas</button><button type="button" class="mini" id="palavras-limpar">Limpar busca</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Autores a comparar <span id="contador" class="dica"></span></legend>
+      <div class="chips">
+        {% for a in autores %}
+        <label class="chip"><input type="checkbox" name="autor" value="{{ a }}" {{ 'checked' if a in escolhidos }}><span>{{ a }}</span></label>
+        {% endfor %}
+      </div>
+      <div class="linha"><button type="button" class="mini" id="todos">Selecionar todos</button><button type="button" class="mini" id="nenhum">Limpar seleção</button></div>
+    </fieldset>
+    <div class="opcoes">
+      <label>Tipo de busca
+        <select name="modo">
+          <option value="variantes" {{ 'selected' if modo == 'variantes' }}>Variantes dialetais (ἔρως → ἔρος, ἔρον, ἔρωτος…)</option>
+          <option value="radical" {{ 'selected' if modo == 'radical' }}>Radical (começo da palavra; inclui derivados)</option>
+          <option value="exata" {{ 'selected' if modo == 'exata' }}>Forma exata</option>
+        </select>
+      </label>
+      <label>Palavras de contexto
+        <select name="janela">{% for n in range(2, 11) %}<option value="{{ n }}" {{ 'selected' if n == janela }}>{{ n }}</option>{% endfor %}</select>
+      </label>
+    </div>
+  </form>

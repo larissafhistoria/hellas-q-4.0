@@ -1,0 +1,11 @@
+  <section class="cartao">
+    <h2>Exportar</h2>
+    <div class="linha">
+      <a class="btn sec" href="{{ url_for('baixar_csv', qual='frequencias', **parametros) }}">Frequências (CSV)</a>
+      <a class="btn sec" href="{{ url_for('baixar_csv', qual='formas', **parametros) }}">Formas encontradas (CSV)</a>
+      <a class="btn sec" href="{{ url_for('baixar_csv', qual='concordancias', **parametros) }}">Concordâncias (CSV)</a>
+      {% if dados.livros %}<a class="btn sec" href="{{ url_for('baixar_csv', qual='livros', **parametros) }}">Por livro (CSV)</a>{% endif %}
+      <a class="btn sec" href="{{ url_for('baixar_csv', qual='estatistica', **parametros) }}">Estatística (CSV)</a>
+      <a class="btn sec" href="{{ url_for('baixar_csv', qual='colocados', **parametros) }}">Colocados (CSV)</a>
+    </div>
+  </section>

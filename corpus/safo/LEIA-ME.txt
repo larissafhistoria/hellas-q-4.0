@@ -1,0 +1,2 @@
+Coloque aqui os textos gregos deste autor (arquivos .txt em UTF-8 ou .xml no padrao TEI).
+O programa le automaticamente todos os arquivos desta pasta.

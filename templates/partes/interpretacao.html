@@ -1,0 +1,7 @@
+  <section class="cartao" id="comparacao">
+    <h2>Como cada palavra foi interpretada</h2>
+    <div class="rolagem"><table>
+      <thead><tr><th>Palavra buscada</th><th>Interpretação</th></tr></thead>
+      <tbody>{% for t in dados.termos %}<tr><td class="grego g">{{ t.rotulo }}</td><td>{{ t.interpretacao }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>

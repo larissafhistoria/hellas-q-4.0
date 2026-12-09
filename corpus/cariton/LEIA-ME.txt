@@ -1,0 +1,3 @@
+Cáriton de Afrodísias, Quéreas e Calírroe (8 livros).
+Texto: Perseus Digital Library (ed. R. Hercher, Teubner, 1859), licença CC BY-SA 4.0.
+correcoes.txt conserta erros de digitalização; para acrescentar outros, use a linha: errado => certo

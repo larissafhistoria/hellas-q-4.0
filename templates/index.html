@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HELLAS-Q</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Gentium+Plus:wght@400;700&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% include 'partes/cabecalho.html' %}
+
+<main>
+  {% include 'partes/formulario.html' %}
+
+  {% if busca and not escolhidos %}
+    <div class="cartao"><div class="aviso">Selecione pelo menos um autor para comparar.</div></div>
+  {% elif dados %}
+    {% for aviso in dados.avisos %}<div class="cartao"><div class="aviso">{{ aviso }}</div></div>{% endfor %}
+    {% if sem_termos %}
+      <div class="cartao"><div class="aviso">Não encontrei letras gregas na busca. Digite uma ou mais palavras em grego.</div></div>
+    {% elif sem_corpus %}
+      <div class="cartao"><div class="aviso">Nenhum texto encontrado. Coloque arquivos .txt, .xml ou .json nas pastas dentro de <code>corpus/</code> (veja o LEIA-ME.txt de cada uma).</div></div>
+    {% else %}
+
+  {% include 'partes/interpretacao.html' %}
+  {% include 'partes/comparacao.html' %}
+  {% include 'partes/graficos.html' %}
+  {% include 'partes/formas.html' %}
+
+  {% if dados.livros %}
+  {% include 'partes/livros.html' %}
+  {% endif %}
+
+  {% include 'partes/estatistica.html' %}
+  {% include 'partes/colocados.html' %}
+  {% include 'partes/concordancias.html' %}
+  {% include 'partes/exportar.html' %}
+    {% endif %}
+  {% endif %}
+  {% include 'partes/corpus.html' %}
+</main>
+
+{% include 'partes/rodape.html' %}
+
+{% if para_grafico %}<script type="application/json" id="dados">{{ para_grafico|tojson }}</script>
+<script src="{{ url_for('static', filename='chart.umd.js') }}"></script>{% endif %}
+<script src="{{ url_for('static', filename='formulario.js') }}"></script>
+<script src="{{ url_for('static', filename='tabelas.js') }}"></script>
+{% if para_grafico %}<script src="{{ url_for('static', filename='graficos.js') }}"></script>{% endif %}
+</body>
+</html>

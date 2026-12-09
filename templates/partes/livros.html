@@ -1,0 +1,18 @@
+  <section class="cartao" id="livros">
+    <h2>Distribuição por livro</h2>
+    <p class="dica">Como as palavras se distribuem ao longo da obra (disponível para textos em XML com livros). Cada célula: ocorrências e, abaixo, frequência por 10 mil palavras do livro.</p>
+    <div class="opcoes">
+      <label>Autor <select id="l-autor">{% for b in dados.livros %}<option>{{ b.autor }}</option>{% endfor %}</select></label>
+      <label>Valor <select id="l-metrica"><option value="n">Número de ocorrências</option><option value="freq">Frequência por 10 mil palavras</option></select></label>
+    </div>
+    <div class="grafico" style="height:340px"><canvas id="grafico-livros" role="img" aria-label="Distribuição por livro"></canvas></div>
+    {% for b in dados.livros %}
+    <details><summary>{{ b.autor }}: tabela por livro</summary>
+      <div class="rolagem"><table class="mapa">
+        <thead><tr><th>Livro</th><th>Palavras</th>{% for t in dados.termos %}<th class="grego g">{{ t.rotulo }}</th>{% endfor %}{% if dados.termos|length > 1 %}<th>Todas</th>{% endif %}</tr></thead>
+        <tbody>{% for l in b.linhas %}<tr><td>{{ l.livro }}</td><td class="num">{{ l.total }}</td>
+          {% for t in dados.termos %}{% set c = l.celulas[t.rotulo] %}<td><b>{{ c.n }}</b><br><span class="sub">{{ c.freq }}</span></td>{% endfor %}
+          {% if dados.termos|length > 1 %}<td><b>{{ l.geral.n }}</b><br><span class="sub">{{ l.geral.freq }}</span></td>{% endif %}</tr>{% endfor %}</tbody>
+      </table></div>
+    </details>{% endfor %}
+  </section>

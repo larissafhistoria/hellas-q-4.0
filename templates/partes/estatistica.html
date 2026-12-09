@@ -1,0 +1,19 @@
+  <section class="cartao" id="estatistica">
+    <h2>Diferença entre autores (teste estatístico)</h2>
+    <p class="dica">Teste de razão de verossimilhança (log-likelihood, G²) para cada palavra e cada par de autores: diz se a diferença de frequência é maior do que o acaso. Só entram autores com {{ amostra_minima }} palavras ou mais{% if dados.aptos %} ({{ dados.aptos|join(', ') }}){% endif %}. O <b>p ajustado</b> (Bonferroni, para {{ dados.n_testes }} testes) evita falsos positivos por testar muitas combinações.</p>
+    {% if dados.estatistica %}
+    <div class="rolagem"><table class="ordenavel">
+      <thead><tr><th>Palavra</th><th>Autor A</th><th>Autor B</th><th>Freq. A</th><th>Freq. B</th><th>Mais frequente em</th><th>G²</th><th>p</th><th>p ajustado</th><th>Sig.</th></tr></thead>
+      <tbody>{% for e in dados.estatistica %}<tr>
+        <td class="grego g">{{ e.termo }}</td><td>{{ e.a }}</td><td>{{ e.b }}</td>
+        <td class="num" data-v="{{ e.fa }}">{{ e.fa }}<br><span class="sub">{{ e.na }} ocorr.</span></td>
+        <td class="num" data-v="{{ e.fb }}">{{ e.fb }}<br><span class="sub">{{ e.nb }} ocorr.</span></td>
+        <td>{{ e.maior }}</td><td class="num" data-v="{{ e.g2|round(2) }}">{{ e.g2|round(1) }}</td>
+        <td class="num" data-v="{{ e.p }}">{{ '%.4f'|format(e.p) if e.p >= 0.0001 else '< 0,0001' }}</td>
+        <td class="num" data-v="{{ e.p_ajust }}">{{ '%.4f'|format(e.p_ajust) if e.p_ajust >= 0.0001 else '< 0,0001' }}</td>
+        <td class="num"><b>{{ e.sinal }}</b>{% if e.esperado_baixo %} <span title="Contagem esperada menor que 5: o teste é pouco confiável">⚠</span>{% endif %}</td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="dica">Sig. (com p ajustado): *** &lt; 0,001; ** &lt; 0,01; * &lt; 0,05; ns = não significativo. ⚠ = contagens esperadas menores que 5, então a conclusão é frágil. O teste compara frequências em corpora de gêneros e tamanhos diferentes: significância estatística não prova diferença de estilo.</p>
+    {% else %}<p class="aviso">São necessários pelo menos dois autores com {{ amostra_minima }} palavras ou mais e alguma ocorrência para o teste.</p>{% endif %}
+  </section>

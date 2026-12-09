@@ -1,0 +1,6 @@
+# Correções de erros de digitalização do XML do Perseus (o arquivo original não é alterado).
+# Formato: errado => certo
+ἀρις1τεὺς => ἀριστεὺς
+πόρρωθενς1 => πόρρωθεν
+Μιλής1ʽ??ʼος => Μιλήσιος
+βας1ʽ??ʼέα => βασιλέα

@@ -1,0 +1,12 @@
+  <section class="cartao" id="formas">
+    <h2>Formas encontradas</h2>
+    <p class="dica">Cada forma realmente atestada no corpus, com a contagem por autor.</p>
+    {% if dados.formas %}
+    <div class="rolagem"><table class="ordenavel">
+      <thead><tr><th>Palavra buscada</th><th>Forma encontrada</th>{% for a in dados.autores %}<th>{{ a.nome }}</th>{% endfor %}<th>Total</th></tr></thead>
+      <tbody>{% for f in dados.formas %}<tr><td class="grego g">{{ f.termo }}</td><td class="grego g">{{ f.forma }}</td>
+        {% for a in dados.autores %}<td class="num" data-v="{{ f.por_autor.get(a.nome, 0) }}">{{ f.por_autor.get(a.nome, 0) }}</td>{% endfor %}
+        <td class="num" data-v="{{ f.total }}"><b>{{ f.total }}</b></td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p>Nenhuma ocorrência nos autores selecionados.</p>{% endif %}
+  </section>
